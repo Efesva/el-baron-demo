@@ -240,6 +240,39 @@ dialog > button { width: 100%; }
 .entry-choices button:first-child, .entry-choices button[aria-pressed="true"] { background: #111; color: white; }
 .entry-choices button[aria-pressed="false"] { background: transparent; color: #111; }
 [hidden] { display: none !important; }
+/* Keep the loyalty walkthrough within narrow mobile viewports. */
+dialog.owner-demo {
+  box-sizing: border-box;
+  width: calc(100% - 1.5rem);
+  max-width: 35rem;
+  min-width: 0;
+  max-height: calc(100% - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.owner-demo > *, .demo-card, .demo-card-top > *, .demo-views > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.stamps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.stamps li { min-width: 0; min-height: 0; width: 100%; position: relative; }
+.demo-card .stamps li img { position: absolute; inset: 0; max-width: 100%; max-height: 100%; }
+.demo-card-name, .demo-help, .demo-card-badge { overflow-wrap: anywhere; }
+.demo-card-top, .dialog-head { flex-wrap: wrap; }
+.demo-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.demo-views button { white-space: normal; overflow-wrap: anywhere; }
+.demo-reward { flex-wrap: wrap; text-align: center; }
+@media (max-width: 480px) {
+  dialog.owner-demo { padding: .8rem; }
+  .demo-card { padding: .65rem; }
+  .demo-card .stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .demo-card .stamps li { max-width: 4.8rem; justify-self: center; }
+  .dialog-head h2 { font-size: 1.35rem; }
+  .demo-views button { padding: .65rem .45rem; }
+}
 </style>
   
 </head>
